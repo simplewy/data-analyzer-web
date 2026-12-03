@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="在浏览器中分析实验答题记录，按被试和组别统计答对、答错与准确率。">
+    <meta name="color-scheme" content="light">
+    <meta name="referrer" content="no-referrer">
+    <title>实验数据分析</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="vendor/xlsx.full.min.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="spreadsheet.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="masthead-inner">
+            <div class="identity">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <h1>实验数据分析</h1>
+            </div>
+            <p class="privacy"><span aria-hidden="true"></span>数据在当前浏览器处理</p>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <aside class="sidebar" aria-label="分析设置">
+            <section class="panel settings-panel" aria-labelledby="files-title">
+                <div class="section-heading">
+                    <h2 id="files-title">数据文件</h2>
+                    <p>支持 .xlsx、.xls、.csv</p>
+                </div>
+                <div id="drop-zone" class="drop-zone">
+                    <span class="upload-mark" aria-hidden="true"></span>
+                    <button class="button secondary" id="pick-file" type="button">选择文件</button>
+                    <input id="file-input" type="file" accept=".xlsx,.xls,.csv" hidden>
+                    <p class="drop-hint">也可拖放文件到此处</p>
+                </div>
+                <div id="file-info" class="file-info" hidden>
+                    <strong id="file-name"></strong>
+                    <span id="file-meta"></span>
+                </div>
+                <label id="recent-field" class="recent-field" hidden>
+                    <span>本次打开的文件</span>
+                    <select id="recent-files">
+                        <option value="">选择最近文件</option>
+                    </select>
+                </label>
+            </section>
+
+            <section class="panel settings-panel" aria-labelledby="settings-title">
+                <div class="section-heading">
+                    <h2 id="settings-title">列配置</h2>
+                    <p id="column-help">输入 Excel 列字母、表头名称或从 0 开始的索引。</p>
+                </div>
+                <form id="config-form" novalidate>
+                    <div class="settings-actions">
+                        <button class="button secondary" id="detect-columns" type="button" disabled>自动检测</button>
+                        <button class="button quiet" id="reset-config" type="button">恢复默认</button>
+                    </div>
+                    <div class="column-fields" aria-describedby="column-help">
+                        <label for="col-name">被试标记 <span>NAME</span></label>
+                        <input id="col-name" name="name" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="H">
+                        <label for="col-question">理解题 <span>QUESTION</span></label>
+                        <input id="col-question" name="question" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="C">
+                        <label for="col-group">分组值 <span>GROUP</span></label>
+                        <input id="col-group" name="group" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="G">
+                        <label for="col-answer">答案 <span>ANSWER</span></label>
+                        <input id="col-answer" name="answer" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="I">
+                        <label for="col-result">正误 <span>RESULT</span></label>
+                        <input id="col-result" name="result" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="J">
+                    </div>
+                    <datalist id="column-options"></datalist>
+                    <div class="threshold-field">
+                        <label for="threshold">分组阈值 <span>THR</span></label>
+                        <input id="threshold" name="threshold" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" placeholder="100" aria-describedby="threshold-help">
+                        <p id="threshold-help">大于阈值归为组 1，小于或等于阈值归为组 2。</p>
+                    </div>
+                    <div class="config-actions">
+                        <button id="import-config" class="button text-button" type="button">导入配置</button>
+                        <button id="export-config" class="button text-button" type="button">下载配置</button>
+                        <input id="config-input" type="file" accept=".json,application/json" hidden>
+                    </div>
+                    <button id="analyze" type="submit" class="button primary" disabled>开始分析</button>
+                </form>
+            </section>
+        </aside>
+
+        <section class="panel output-panel" aria-label="数据与分析结果">
+            <div class="tabs" role="tablist" aria-label="查看数据">
+                <button id="preview-tab" role="tab" type="button" aria-controls="preview-panel" aria-selected="true">数据预览</button>
+                <button id="results-tab" role="tab" type="button" aria-controls="results-panel" aria-selected="false" tabindex="-1">分析结果</button>
+            </div>
+            <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+            <section id="preview-panel" class="tab-panel" role="tabpanel" aria-labelledby="preview-tab" tabindex="0">
+                <div id="preview-empty" class="empty-state">
+                    <div class="sheet-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <h2>导入实验数据</h2>
+                    <p>确认预览中的表头与列配置，再开始统计答题准确率。</p>
+                </div>
+                <div id="preview-content" hidden>
+                    <div class="table-heading">
+                        <h2>原始记录</h2>
+                        <p id="preview-count"></p>
+                    </div>
+                    <div class="table-scroll" tabindex="0" aria-label="原始记录表，可横向滚动">
+                        <table id="preview-table" aria-label="原始记录预览"></table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="results-panel" class="tab-panel" role="tabpanel" aria-labelledby="results-tab" tabindex="0" hidden>
+                <div id="results-empty" class="empty-state">
+                    <div class="sheet-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <h2>等待分析</h2>
+                    <p>选择数据文件并确认列配置后，点击「开始分析」。</p>
+                </div>
+                <div id="results-content" hidden>
+                    <div class="stats" aria-label="分析概况">
+                        <div><span>被试</span><strong id="stat-participants">0</strong></div>
+                        <div><span>分组结果</span><strong id="stat-groups">0</strong></div>
+                        <div><span>计入答题</span><strong id="stat-responses">0</strong></div>
+                    </div>
+                    <div class="table-heading results-heading">
+                        <div>
+                            <h2>分组准确率</h2>
+                            <p id="result-threshold"></p>
+                        </div>
+                        <div id="result-actions" class="result-actions">
+                            <button class="button secondary" id="copy-selection" type="button" disabled>复制选区</button>
+                            <button class="button secondary" id="copy-all" type="button" disabled>复制整表</button>
+                            <button class="button secondary" id="export-results" type="button" disabled>下载 CSV</button>
+                        </div>
+                    </div>
+                    <p id="stale-result" class="inline-note" hidden>列配置已修改，点击「开始分析」即可更新下方结果。</p>
+                    <p id="no-participants" class="inline-note" hidden>未找到被试标记。请检查 NAME 列是否包含 name 标记，以及下一列是否为被试姓名。</p>
+                    <div id="result-scroll" class="table-scroll" tabindex="0" aria-label="分析结果表，可横向滚动">
+                        <table id="result-table" aria-label="按被试和组别统计的答题结果"></table>
+                    </div>
+                    <p id="selection-help" class="table-note">点击单元格或按住 Shift 选择范围，使用 Ctrl+C 或 ⌘C 复制。</p>
+                </div>
+            </section>
+        </section>
+    </main>
+    <noscript><p class="noscript">请启用 JavaScript 后使用实验数据分析。</p></noscript>
+</body>
+</html>

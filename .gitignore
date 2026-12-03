@@ -1,0 +1,5 @@
+# Keep research data and machine-specific settings outside the public repository.
+*.xlsx
+*.xls
+*.csv
+analyzer_config.json
