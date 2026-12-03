@@ -1,0 +1,82 @@
+(function () {
+    'use strict';
+
+    const tooltip = document.getElementById('context-tip');
+    let active = null;
+    let pinned = false;
+    let leaveTimer;
+
+    function hide() {
+        clearTimeout(leaveTimer);
+        if (active) active.removeAttribute('aria-describedby');
+        active = null;
+        pinned = false;
+        tooltip.hidden = true;
+    }
+
+    function position() {
+        if (!active) return;
+        const target = active.getBoundingClientRect();
+        const { width, height } = tooltip.getBoundingClientRect();
+        const gap = 8;
+        const edge = 8;
+        const left = (target.left + target.right - width) / 2;
+        const below = target.bottom + gap;
+        const top = below + height + edge <= document.documentElement.clientHeight
+            ? below
+            : target.top - gap - height;
+        tooltip.style.left = `${Math.max(edge, Math.min(left, document.documentElement.clientWidth - width - edge))}px`;
+        tooltip.style.top = `${Math.max(edge, top)}px`;
+    }
+
+    function show(button) {
+        clearTimeout(leaveTimer);
+        if (active !== button) {
+            hide();
+            active = button;
+            tooltip.textContent = button.dataset.tip;
+            tooltip.hidden = false;
+            button.setAttribute('aria-describedby', tooltip.id);
+        }
+        position();
+    }
+
+    function leave() {
+        clearTimeout(leaveTimer);
+        if (!pinned && !active?.matches(':focus-visible')) {
+            leaveTimer = setTimeout(hide, 160);
+        }
+    }
+
+    for (const button of document.querySelectorAll('.tip-trigger')) {
+        button.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse') show(button);
+        });
+        button.addEventListener('pointerleave', () => {
+            if (active === button) leave();
+        });
+        button.addEventListener('focus', () => show(button));
+        button.addEventListener('blur', () => {
+            if (active === button) hide();
+        });
+        button.addEventListener('click', () => {
+            if (active === button && pinned) {
+                hide();
+            } else {
+                show(button);
+                pinned = true;
+            }
+        });
+    }
+
+    tooltip.addEventListener('pointerenter', () => clearTimeout(leaveTimer));
+    tooltip.addEventListener('pointerleave', leave);
+    document.addEventListener('pointerdown', (event) => {
+        if (active && event.target !== active && !tooltip.contains(event.target)) hide();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && active) hide();
+    });
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', position);
+})();

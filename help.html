@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="了解如何导入语言学实验数据、设置列、检查准确率和导出结果。">
+    <meta name="color-scheme" content="light">
+    <meta name="referrer" content="no-referrer">
+    <title>使用帮助 | 北京第二外国语学院语言学实验结果分析平台</title>
+    <link rel="stylesheet" href="help.css">
+</head>
+<body>
+    <header class="masthead">
+        <div class="masthead-inner">
+            <a class="site-name" href="index.html">北京第二外国语学院语言学实验结果分析平台</a>
+            <a class="return-link" href="index.html">返回分析平台</a>
+        </div>
+    </header>
+
+    <main class="guide">
+        <h1>使用帮助</h1>
+        <p class="intro">从 PCIbex / Ibex 结果文件或 Excel 工作表统计每位参与者在两组题目中的作答准确率。</p>
+        <nav class="guide-nav" aria-label="帮助目录">
+            <a href="#start">开始分析</a>
+            <a href="#columns">列配置</a>
+            <a href="#calculation">统计规则</a>
+            <a href="#example">计算示例</a>
+            <a href="#export">复制与导出</a>
+            <a href="#troubleshooting">常见问题</a>
+        </nav>
+
+        <section id="start" aria-labelledby="start-title">
+            <h2 id="start-title">开始分析</h2>
+            <ol>
+                <li>选择或拖入 <code>.xlsx</code>、<code>.xls</code> 或 <code>.csv</code> 文件。Excel 读取第一张工作表。CSV 可带 PCIbex 导出的说明头，支持逗号、分号、制表符、竖线和全角逗号，可识别常见的 UTF-8、UTF-16 和 GB18030 编码（含 GBK）。</li>
+                <li>在「数据预览」中查看默认的柱状图。柱状图显示每位参与者的两组准确率，调整列配置或阈值后会更新。切换到「表格」可核对原始记录与列位置。</li>
+                <li>确认列配置和阈值后，点击「开始分析」，在「分析结果」查看参与者、分组及作答明细。</li>
+            </ol>
+        </section>
+
+        <section id="columns" aria-labelledby="columns-title">
+            <h2 id="columns-title">配置数据列</h2>
+            <p>可填写 Excel 列字母、表头名称或从 0 开始的列序号。比如第八列可填 <code>H</code> 或 <code>7</code>。使用「自动检测」后，可以在预览表格中核对实际列位置。</p>
+            <div class="table-scroll" tabindex="0" aria-label="字段映射表">
+                <table>
+                    <thead><tr><th scope="col">字段</th><th scope="col">默认列</th><th scope="col">用途</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">参与者标记 <code>NAME</code></th><td>H</td><td>该列含 <code>name</code> 的行开启新的参与者记录。该行右侧紧邻的一格为参与者名称或编号。</td></tr>
+                        <tr><th scope="row">问题 <code>QUESTION</code></th><td>C</td><td>统计该列含 <code>question</code> 的题目行。练习判定读取问题列右侧第三列，默认是 F 列。</td></tr>
+                        <tr><th scope="row">分组值 <code>GROUP</code></th><td>G</td><td>将此列的数值与阈值 <code>THR</code> 比较。默认阈值为 <strong>100</strong>。</td></tr>
+                        <tr><th scope="row">作答 <code>ANSWER</code></th><td>I</td><td>填写作答所在列。平台校验此列位置，答对数和答错数从结果列统计。</td></tr>
+                        <tr><th scope="row">结果 <code>RESULT</code></th><td>J</td><td><code>1</code> 记为答对，<code>0</code> 记为答错。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>可通过「导入配置」载入原桌面程序的 <code>analyzer_config.json</code>，也可以用「下载配置」保存当前列配置和阈值。</p>
+        </section>
+
+        <section id="calculation" aria-labelledby="calculation-title">
+            <h2 id="calculation-title">统计规则</h2>
+            <ul>
+                <li><code>name</code>、<code>question</code>、<code>practice</code> 按包含关系匹配，忽略大小写。问题列右侧第三列若含 <code>practice</code>，该题属于练习并排除。缺少这一列时，该题也会跳过。</li>
+                <li>分组值<strong>大于</strong>阈值归入组 1。分组值<strong>小于或等于</strong>阈值归入组 2。阈值为 100 时，100 归入组 2。</li>
+                <li>分组值无法转为数字，或结果无法转为整数时，该记录会跳过。其他整数结果保留在明细，只有 <code>1</code> 和 <code>0</code> 计入答对数与答错数。Excel 的数字小数会截去小数，CSV 中的小数字符串会跳过。建议使用准确的 <code>1</code> 或 <code>0</code>。</li>
+                <li>每位参与者的两组分别统计。<strong>有效题数 = 答对数 + 答错数</strong>，<strong>准确率 = 答对数 ÷ 有效题数 × 100%</strong>。柱状图区分无有效作答与有作答但全部答错的 <strong>0%</strong>。结果表中两者均显示为 0%，可以结合有效题数判断。</li>
+            </ul>
+        </section>
+
+        <section id="example" aria-labelledby="example-title">
+            <h2 id="example-title">计算示例</h2>
+            <p>以下虚构记录使用默认列号和阈值 100。表中仅展示相关列。</p>
+            <div class="table-scroll" tabindex="0" aria-label="虚构的输入数据">
+                <table>
+                    <thead><tr><th scope="col">C · 问题</th><th scope="col">F · 阶段</th><th scope="col">G · 分组值</th><th scope="col">H · 标记</th><th scope="col">I · 作答或编号</th><th scope="col">J · 结果</th></tr></thead>
+                    <tbody>
+                        <tr><td></td><td></td><td></td><td>name</td><td>测试01</td><td></td></tr>
+                        <tr><td>Question</td><td>practice</td><td>105</td><td></td><td>No</td><td>0</td></tr>
+                        <tr><td>Question</td><td>test</td><td>101</td><td></td><td>Yes</td><td>1</td></tr>
+                        <tr><td>Question</td><td>test</td><td>102</td><td></td><td>No</td><td>0</td></tr>
+                        <tr><td>Question</td><td>test</td><td>100</td><td></td><td>Yes</td><td>1</td></tr>
+                        <tr><td>Question</td><td>test</td><td>99</td><td></td><td>Yes</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-scroll" tabindex="0" aria-label="虚构数据的统计结果">
+                <table>
+                    <thead><tr><th scope="col">参与者分组</th><th scope="col">计入的分组值</th><th scope="col">答对</th><th scope="col">答错</th><th scope="col">准确率</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">测试01-1</th><td>101、102</td><td>1</td><td>1</td><td>50.00%</td></tr>
+                        <tr><th scope="row">测试01-2</th><td>100、99</td><td>2</td><td>0</td><td>100.00%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>分组值 105 对应练习题，未计入结果。分组值 100 恰好等于阈值，计入组 2。</p>
+        </section>
+
+        <section id="export" aria-labelledby="export-title">
+            <h2 id="export-title">复制与导出</h2>
+            <p>在结果表中点击单元格，按住 <kbd>Shift</kbd> 扩大选择范围，使用「复制选区」或按 <kbd>Ctrl</kbd> + <kbd>C</kbd>（Mac 使用 <kbd>⌘</kbd> + <kbd>C</kbd>）。「复制整表」可将整张表粘贴到 Excel，「下载 CSV」可下载结果文件。</p>
+            <p>实验文件在当前浏览器标签页中处理，无需上传。列配置和阈值保存在当前浏览器。刷新页面可以继续使用已保存的配置，再重新选择实验文件。</p>
+        </section>
+
+        <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+            <h2 id="troubleshooting-title">常见问题</h2>
+            <dl>
+                <dt>CSV 只识别出一列，或预览中列位置不对</dt>
+                <dd>切换到预览表格查看识别的表头。也可用 Excel 打开原文件，另存为逗号分隔的 UTF-8 CSV 或 XLSX，再试一次。</dd>
+                <dt>找不到参与者</dt>
+                <dd>检查 <code>NAME</code> 列中的 <code>name</code> 标记，并确认紧邻右列为参与者编号或名称。如果数据只包含题目结果，可以在每位参与者的数据前补上标记行。</dd>
+                <dt>某组显示无有效作答，或准确率低于预期</dt>
+                <dd>核对分组值与阈值的关系、练习列的位置，以及结果列的 <code>0</code> 和 <code>1</code> 数量。调整配置后，再点一次「开始分析」更新结果表。</dd>
+            </dl>
+        </section>
+    </main>
+</body>
+</html>

@@ -4,6 +4,7 @@
     const get = (id) => document.getElementById(id);
     const engine = window.DataAnalyzerEngine;
     const spreadsheet = window.DataAnalyzerSpreadsheet;
+    const previewChart = window.DataAnalyzerPreviewChart;
     const resultHeaders = ['用户名', '答对数', '答错数', '总数', '准确率(%)', '详细记录'];
     const storageKey = 'data-analyzer-web.config.v1';
     const numberFormat = new Intl.NumberFormat('zh-CN');
@@ -16,6 +17,8 @@
     const form = get('config-form');
     const threshold = get('threshold');
     const previewTable = get('preview-table');
+    const chartPreview = get('preview-chart');
+    const tablePreview = get('preview-table-view');
     const resultTable = get('result-table');
     const copySelectionButton = get('copy-selection');
     const dropZone = get('drop-zone');
@@ -28,6 +31,10 @@
     let dataset = null;
     let currentFile = null;
     let activeLoad = 0;
+    let previewView = 'chart';
+    let chartDataset = null;
+    let chartConfig = '';
+    let previewRefreshTimer;
     let renderedRows = [];
     let resultCells = [];
     let analysisConfig = '';
@@ -46,7 +53,7 @@
         }
     }
 
-    if (!engine || !spreadsheet) {
+    if (!engine || !spreadsheet || !previewChart) {
         status('网页组件加载失败。请刷新页面，或确认解压后的网页文件保持在同一个文件夹。', 'error');
         return;
     }
@@ -74,6 +81,8 @@
         const config = configFromForm();
         const serializedConfig = JSON.stringify(config);
         get('stale-result').hidden = !analysisConfig || analysisConfig === serializedConfig;
+        clearTimeout(previewRefreshTimer);
+        previewRefreshTimer = setTimeout(refreshPreviewChart, 120);
         if (!config.threshold || Object.values(config.columns).some((value) => !value)) return;
         try {
             localStorage.setItem(storageKey, serializedConfig);
@@ -91,6 +100,34 @@
             get(`${tabName}-panel`).hidden = !selected;
         }
         if (shouldFocus) get(`${name}-tab`).focus();
+    }
+
+    function refreshPreviewChart() {
+        if (!dataset || previewView !== 'chart') return;
+        const config = configFromForm();
+        const serialized = JSON.stringify(config);
+        if (chartDataset === dataset && chartConfig === serialized) return;
+        chartDataset = dataset;
+        chartConfig = serialized;
+        if (!dataset.rows.length) {
+            previewChart.notice(chartPreview, '没有用于绘图的记录', '请选择含有实验记录的文件。');
+            return;
+        }
+        try {
+            previewChart.render(chartPreview, engine.analyze(dataset, config), percentLabel);
+        } catch (error) {
+            previewChart.notice(chartPreview, '请检查分析设置', error.message);
+        }
+    }
+
+    function selectPreviewView(view) {
+        previewView = view;
+        const chartSelected = view === 'chart';
+        get('preview-view-chart').setAttribute('aria-pressed', String(chartSelected));
+        get('preview-view-table').setAttribute('aria-pressed', String(!chartSelected));
+        chartPreview.hidden = !chartSelected;
+        tablePreview.hidden = chartSelected;
+        if (chartSelected) refreshPreviewChart();
     }
 
     function tableParts(table, headings) {
@@ -176,6 +213,7 @@
             currentFile = file;
             clearResults();
             renderPreview();
+            selectPreviewView('chart');
             updateRecent(file);
             get('file-info').hidden = false;
             get('file-name').textContent = file.name;
@@ -407,6 +445,10 @@
         openDataFile(recentFiles.get(recentSelect.value));
         recentSelect.value = '';
     });
+
+    for (const view of ['chart', 'table']) {
+        get(`preview-view-${view}`).addEventListener('click', () => selectPreviewView(view));
+    }
 
     for (const [index, name] of tabNames.entries()) {
         const tab = get(`${name}-tab`);
