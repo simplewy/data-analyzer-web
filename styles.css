@@ -81,9 +81,10 @@ h1, h2, p { margin: 0; }
     padding: var(--pane-gap) var(--edge);
     gap: var(--pane-gap);
 }
-.sidebar { display: flex; flex-direction: column; min-width: 0; gap: var(--pane-gap); }
-.sidebar > .settings-panel { flex: 0 0 auto; }
-.sidebar > .settings-panel:last-child { flex-grow: 1; }
+.sidebar, .sidebar-scroll { display: flex; flex-direction: column; min-width: 0; min-height: 0; gap: var(--pane-gap); }
+.sidebar-scroll { flex: 1 1 auto; }
+.sidebar-scroll > .settings-panel { flex: 0 0 auto; }
+.sidebar-footer { flex: 0 0 auto; padding: 10px 14px; }
 .panel { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 3px 12px #183b362c; }
 .settings-panel { padding: 20px; }
 .section-heading { margin-bottom: 15px; }
@@ -161,6 +162,8 @@ h1, h2, p { margin: 0; }
 .threshold-field p { grid-column: 1 / -1; color: var(--muted); font-size: .8125rem; line-height: 1.5; }
 .field-label, .action-with-tip { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .field-label { flex-wrap: wrap; }
+.analyze-action { display: flex; gap: 9px; }
+.analyze-action .button.primary { flex: 1 1 auto; min-width: 0; margin-top: 0; }
 .tip-trigger {
     position: relative;
     display: inline-grid;
@@ -251,7 +254,8 @@ tbody tr:nth-child(even) td { background: #f6f9f8; }
 @media (min-width: 731px) and (min-height: 480px) {
     .dashboard-page { height: 100vh; height: 100dvh; overflow: hidden; }
     .workspace { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr); }
-    .sidebar, .tab-panel { overflow: auto; scrollbar-width: thin; scrollbar-color: #9ab4b0 transparent; }
+    .sidebar-scroll, .tab-panel { overflow: auto; scrollbar-width: thin; scrollbar-color: #9ab4b0 transparent; }
+    .sidebar-scroll > .settings-panel:last-child { flex-grow: 1; }
     .tab-panel { overscroll-behavior: contain; }
     #results-content { display: flex; flex-direction: column; height: 100%; }
     #results-content > :not(#result-scroll) { flex-shrink: 0; }
@@ -268,7 +272,6 @@ tbody tr:nth-child(even) td { background: #f6f9f8; }
     .workspace { grid-template-columns: minmax(0, 1fr); }
     .masthead-inner { min-height: 64px; flex-wrap: wrap; }
     .header-actions { justify-content: start; }
-    .sidebar > .settings-panel:last-child { flex-grow: 0; }
     .output-panel { min-height: 320px; }
 }
 
