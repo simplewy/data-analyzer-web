@@ -401,13 +401,14 @@ h1, h2, p { margin: 0; }
 .settings-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
 .column-fields { display: grid; grid-template-columns: minmax(120px, 1.2fr) minmax(0, .8fr); align-items: center; gap: 8px 10px; }
 .column-fields label, .threshold-field label { font-size: .875rem; font-weight: 610; }
-.column-fields label span, .threshold-field label span {
+.column-fields .column-key, .threshold-field .column-key {
     color: var(--muted);
     font-family: ui-monospace, Consolas, monospace;
     font-size: .75rem;
     font-weight: 500;
     margin-left: 3px;
 }
+html[lang="en"] .column-key { display: none; }
 .column-fields input, .threshold-field input, .recent-field select {
     min-width: 0;
     width: 100%;
