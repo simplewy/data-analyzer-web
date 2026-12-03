@@ -482,6 +482,7 @@
     }
 
     get('pick-file').addEventListener('click', () => fileInput.click());
+    get('pick-preview-file').addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', () => {
         openDataFile(fileInput.files[0]);
         fileInput.value = '';

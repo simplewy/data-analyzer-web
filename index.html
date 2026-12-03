@@ -26,25 +26,6 @@
             </div>
             <div class="header-actions">
                 <p class="privacy"><span class="privacy-dot" aria-hidden="true"></span><span data-i18n="数据在当前浏览器处理">数据在当前浏览器处理</span></p>
-                <label class="language-control">
-                    <span data-i18n="语言">语言</span>
-                    <select id="language-select" data-locale-select aria-label="选择语言" data-i18n-label="选择语言">
-                        <option value="zh-CN" lang="zh-CN">中文</option>
-                        <option value="en" lang="en">English</option>
-                    </select>
-                </label>
-                <label class="theme-control">
-                    <span data-i18n="界面主题">界面主题</span>
-                    <select id="theme-select" aria-label="选择主题" data-i18n-label="选择主题">
-                        <option value="classic" data-i18n="经典绿">经典绿</option>
-                        <option value="ocean" data-i18n="海洋蓝">海洋蓝</option>
-                        <option value="dark" data-i18n="深色">深色</option>
-                    </select>
-                </label>
-                <button id="open-settings" class="settings-trigger" type="button" aria-label="打开参数设置" data-i18n-label="打开参数设置" aria-haspopup="dialog" aria-controls="settings-dialog">
-                    <span class="gear-icon" aria-hidden="true">⚙</span><span data-i18n="参数设置">参数设置</span>
-                </button>
-                <a class="help-link" href="help.html" target="_blank" rel="noopener" aria-label="使用帮助（在新标签页打开）" data-i18n-label="使用帮助（在新标签页打开）" data-i18n="使用帮助">使用帮助</a>
             </div>
         </div>
     </header>
@@ -84,23 +65,73 @@
                     </div>
                 </section>
 
+                <section class="panel settings-panel sidebar-tools" aria-labelledby="sidebar-tools-title">
+                    <div class="section-heading">
+                        <h2 id="sidebar-tools-title" data-i18n="界面与帮助">界面与帮助</h2>
+                    </div>
+                    <div class="sidebar-preferences">
+                        <label class="language-control">
+                            <span data-i18n="语言">语言</span>
+                            <select id="language-select" data-locale-select aria-label="选择语言" data-i18n-label="选择语言">
+                                <option value="zh-CN" lang="zh-CN">中文</option>
+                                <option value="en" lang="en">English</option>
+                            </select>
+                        </label>
+                        <label class="theme-control">
+                            <span data-i18n="界面主题">界面主题</span>
+                            <select id="theme-select" aria-label="选择主题" data-i18n-label="选择主题">
+                                <option value="classic" data-i18n="经典绿">经典绿</option>
+                                <option value="ocean" data-i18n="海洋蓝">海洋蓝</option>
+                                <option value="dark" data-i18n="深色">深色</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="sidebar-actions">
+                        <button id="open-settings" class="settings-trigger" type="button" aria-label="打开参数设置" data-i18n-label="打开参数设置" aria-haspopup="dialog" aria-controls="settings-dialog">
+                            <span class="gear-icon" aria-hidden="true">⚙</span><span data-i18n="参数设置">参数设置</span>
+                        </button>
+                        <a class="help-link" href="help.html" target="_blank" rel="noopener" aria-label="使用帮助（在新标签页打开）" data-i18n-label="使用帮助（在新标签页打开）" data-i18n="使用帮助">使用帮助</a>
+                    </div>
+                </section>
+
                 <section class="panel settings-panel settings-overview" aria-labelledby="settings-overview-title">
                     <div class="section-heading">
-                        <h2 id="settings-overview-title" data-i18n="当前参数">当前参数</h2>
-                        <p data-i18n="在右上角「参数设置」调整列与阈值。">在右上角「参数设置」调整列与阈值。</p>
+                        <div class="field-label">
+                            <h2 id="settings-overview-title" data-i18n="当前参数">当前参数</h2>
+                            <button class="tip-trigger" type="button" aria-label="当前参数提示" data-i18n-label="当前参数提示" data-tip="已保存的列和阈值将用于预览与分析。" data-i18n-tip="已保存的列和阈值将用于预览与分析。">?</button>
+                        </div>
+                        <p data-i18n="在左侧「参数设置」调整列与阈值。">在左侧「参数设置」调整列与阈值。</p>
                     </div>
                     <dl class="settings-summary">
-                        <dt data-i18n="被试标记">被试标记</dt>
+                        <dt class="field-label">
+                            <span data-i18n="被试标记">被试标记</span>
+                            <button class="tip-trigger" type="button" aria-label="被试标记列提示" data-i18n-label="被试标记列提示" data-tip="找到包含 name 的单元格时开启一位被试的记录。该单元格右侧相邻一列应为姓名或被试编号。" data-i18n-tip="找到包含 name 的单元格时开启一位被试的记录。该单元格右侧相邻一列应为姓名或被试编号。">?</button>
+                        </dt>
                         <dd id="active-col-name">H</dd>
-                        <dt data-i18n="理解题">理解题</dt>
+                        <dt class="field-label">
+                            <span data-i18n="理解题">理解题</span>
+                            <button class="tip-trigger" type="button" aria-label="理解题列提示" data-i18n-label="理解题列提示" data-tip="查找包含 question 的题目行。此列向右数第 3 列包含 practice 的题目作为练习题排除。" data-i18n-tip="查找包含 question 的题目行。此列向右数第 3 列包含 practice 的题目作为练习题排除。">?</button>
+                        </dt>
                         <dd id="active-col-question">C</dd>
-                        <dt data-i18n="分组值">分组值</dt>
+                        <dt class="field-label">
+                            <span data-i18n="分组值">分组值</span>
+                            <button class="tip-trigger" type="button" aria-label="分组值列提示" data-i18n-label="分组值列提示" data-tip="填写存放数值分组依据的列，例如句子序号。每道题的数值会与分组阈值比较。" data-i18n-tip="填写存放数值分组依据的列，例如句子序号。每道题的数值会与分组阈值比较。">?</button>
+                        </dt>
                         <dd id="active-col-group">G</dd>
-                        <dt data-i18n="答案">答案</dt>
+                        <dt class="field-label">
+                            <span data-i18n="答案">答案</span>
+                            <button class="tip-trigger" type="button" aria-label="答案列提示" data-i18n-label="答案列提示" data-tip="原始作答列，例如 Yes 或 No。计算答对和答错时使用正误列的 1 或 0。" data-i18n-tip="原始作答列，例如 Yes 或 No。计算答对和答错时使用正误列的 1 或 0。">?</button>
+                        </dt>
                         <dd id="active-col-answer">I</dd>
-                        <dt data-i18n="正误">正误</dt>
+                        <dt class="field-label">
+                            <span data-i18n="正误">正误</span>
+                            <button class="tip-trigger" type="button" aria-label="正误列提示" data-i18n-label="正误列提示" data-tip="1 表示答对，0 表示答错。准确率为答对数占有效答题数的百分比。" data-i18n-tip="1 表示答对，0 表示答错。准确率为答对数占有效答题数的百分比。">?</button>
+                        </dt>
                         <dd id="active-col-result">J</dd>
-                        <dt data-i18n="分组阈值">分组阈值</dt>
+                        <dt class="field-label">
+                            <span data-i18n="分组阈值">分组阈值</span>
+                            <button class="tip-trigger" type="button" aria-label="分组阈值提示" data-i18n-label="分组阈值提示" data-tip="例如阈值是 100，101 归到组 1，100 和 99 归到组 2。" data-i18n-tip="例如阈值是 100，101 归到组 1，100 和 99 归到组 2。">?</button>
+                        </dt>
                         <dd id="active-threshold">100</dd>
                     </dl>
                 </section>
@@ -122,9 +153,12 @@
 
             <section id="preview-panel" class="tab-panel" role="tabpanel" aria-labelledby="preview-tab" tabindex="0">
                 <div id="preview-empty" class="empty-state">
-                    <div class="sheet-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <h2 data-i18n="导入实验数据">导入实验数据</h2>
-                    <p data-i18n="选择数据文件后即可预览分组准确率，也可切换到原始记录表格。">选择数据文件后即可预览分组准确率，也可切换到原始记录表格。</p>
+                    <div class="empty-content">
+                        <div class="sheet-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <h2 data-i18n="导入实验数据">导入实验数据</h2>
+                        <p data-i18n="选择数据文件后即可预览分组准确率，也可切换到原始记录表格。">选择数据文件后即可预览分组准确率，也可切换到原始记录表格。</p>
+                        <button class="button primary" id="pick-preview-file" type="button" data-i18n="选择文件">选择文件</button>
+                    </div>
                 </div>
                 <div id="preview-content" hidden>
                     <div class="preview-view-toggle" role="group" aria-label="预览方式" data-i18n-label="预览方式">
@@ -146,9 +180,11 @@
 
             <section id="results-panel" class="tab-panel" role="tabpanel" aria-labelledby="results-tab" tabindex="0" hidden>
                 <div id="results-empty" class="empty-state">
-                    <div class="sheet-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <h2 data-i18n="等待分析">等待分析</h2>
-                    <p data-i18n="选择数据文件并确认列配置后，点击「开始分析」。">选择数据文件并确认列配置后，点击「开始分析」。</p>
+                    <div class="empty-content">
+                        <div class="sheet-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <h2 data-i18n="等待分析">等待分析</h2>
+                        <p data-i18n="选择数据文件并确认列配置后，点击「开始分析」。">选择数据文件并确认列配置后，点击「开始分析」。</p>
+                    </div>
                 </div>
                 <div id="results-content" hidden>
                     <div class="stats" aria-label="分析概况" data-i18n-label="分析概况">

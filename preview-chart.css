@@ -1,11 +1,11 @@
 .preview-view-toggle {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 3px;
+    gap: 4px;
     padding: 3px;
     margin-bottom: 18px;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: 10px;
     background: var(--chart-toggle-bg);
 }
 
@@ -80,8 +80,9 @@
     display: grid;
     grid-template-columns: 3.35rem minmax(0, 1fr);
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: 12px;
     background: var(--chart-bg);
+    box-shadow: 0 1px 2px var(--chart-toggle-shadow);
 }
 
 .preview-chart-axis, .preview-chart-gridlines { position: relative; height: var(--plot-height); }
@@ -99,7 +100,7 @@
     overflow-x: auto;
     scrollbar-color: var(--scroll-thumb) transparent;
     overscroll-behavior-x: contain;
-    border-radius: 0 9px 9px 0;
+    border-radius: 0 12px 12px 0;
 }
 
 .preview-chart-scroll:focus-visible { outline-offset: -2px; }

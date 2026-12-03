@@ -8,8 +8,8 @@
 
 ## 界面与参数
 
-- 通过页面顶部的语言和主题选项切换中文、英文，以及默认绿色、海洋蓝和深色主题。
-- 使用齿轮「参数设置」编辑列和分组阈值。列配置接受 Excel 列字母、表头名和从 0 开始的序号。原桌面程序的默认列为 H、C、G、I、J，分别对应参与者标记、问题、分组值、作答和结果。阈值为 100。
+- 左侧栏「界面与帮助」提供语言、主题、参数设置和使用帮助。可切换中文、英文，以及经典绿（默认）、海洋蓝和深色主题。
+- 「当前参数」显示已保存的值，每项参数旁有问号提示。使用齿轮「参数设置」编辑列和分组阈值。列配置接受 Excel 列字母、表头名和从 0 开始的序号。原桌面程序的默认列为 H、C、G、I、J，分别对应参与者标记、问题、分组值、作答和结果。阈值为 100。
 - 保存设置后，预览柱状图会按新参数更新。可下载已保存的配置记录。列配置、阈值、语言和主题在当前浏览器保存，实验文件在浏览器标签页内处理。
 
 ## 输入与统计规则
@@ -32,8 +32,8 @@ The bilingual [user guide](help.html) explains column mappings and grouping rule
 
 ### Appearance and analysis settings
 
-- Use the header controls to switch between Chinese and English, or between the default green, ocean blue, and dark themes.
-- Open the settings gear to change the columns and grouping threshold. Enter Excel column letters, headers, or zero-based indices. The defaults match the desktop application. Participant marker, Question, Group value, Answer, and Result use H, C, G, I, and J. The grouping threshold is 100.
+- Display and help in the sidebar contains the language and theme controls, Settings, and the user guide. Choose Chinese or English and Classic green (default), Ocean blue, or Dark.
+- Current settings shows the saved values and a question-mark tip beside each parameter. Open the settings gear to change the columns and grouping threshold. Enter Excel column letters, headers, or zero-based indices. The defaults match the desktop application. Participant marker, Question, Group value, Answer, and Result use H, C, G, I, and J. The grouping threshold is 100.
 - Saving settings updates the preview chart. You can download a record of the saved settings. The browser remembers column mappings, threshold, language, and theme. Experiment files are processed in the browser tab.
 
 ### Input and calculation rules

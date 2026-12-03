@@ -50,15 +50,16 @@
         <section id="start" aria-labelledby="start-title">
             <h2 id="start-title">开始分析</h2>
             <ol>
-                <li>选择或拖入 <code>.xlsx</code>、<code>.xls</code> 或 <code>.csv</code> 文件。Excel 读取第一张工作表。CSV 可带 PCIbex 导出的说明头，支持逗号、分号、制表符、竖线和全角逗号，可识别常见的 UTF-8、UTF-16 和 GB18030 编码（含 GBK）。</li>
+                <li>在左侧栏或空白预览区选择 <code>.xlsx</code>、<code>.xls</code> 或 <code>.csv</code> 文件，也可拖到左侧导入区。Excel 读取第一张工作表。CSV 可带 PCIbex 导出的说明头，支持逗号、分号、制表符、竖线和全角逗号，可识别常见的 UTF-8、UTF-16 和 GB18030 编码（含 GBK）。</li>
                 <li>在「数据预览」中查看默认的柱状图。柱状图显示每位参与者的两组准确率。切换到「表格」可核对原始记录与列位置。</li>
-                <li>如需调整列或阈值，打开齿轮「参数设置」，修改后点击「保存设置」。预览柱状图会按保存后的参数更新。</li>
+                <li>如需调整列或阈值，在左侧栏「界面与帮助」中打开齿轮「参数设置」，修改后点击「保存设置」。预览柱状图会按保存后的参数更新。</li>
                 <li>点击「开始分析」，在「分析结果」查看参与者、分组及作答明细。</li>
             </ol>
         </section>
 
         <section id="columns" aria-labelledby="columns-title">
             <h2 id="columns-title">参数设置</h2>
+            <p>左侧栏「当前参数」显示预览和分析使用的已保存设置。标题和六项参数旁都有问号提示。将鼠标移到问号上、用键盘聚焦或点击即可查看，按 <kbd>Esc</kbd> 可关闭。</p>
             <p>在设置中可填写 Excel 列字母、表头名称或从 0 开始的列序号。比如第八列可填 <code>H</code> 或 <code>7</code>。载入数据后可用「自动检测」填入推断出的列，再到预览表格核对实际位置。</p>
             <div class="help-table-scroll" tabindex="0" aria-label="字段映射表">
                 <table>
@@ -73,7 +74,7 @@
                 </table>
             </div>
             <p>首次使用时，平台采用原桌面程序的列配置和阈值。「恢复默认」会将编辑区填回 H、C、G、I、J 和 100。点击「保存设置」应用更改。「下载配置」可保存一份最近已保存的参数记录。</p>
-            <p>页面顶部提供中文和 English。主题可切换经典绿（默认）、海洋蓝和深色。语言和主题选择保存在当前浏览器，统计结果随列配置和阈值而定。</p>
+            <p>分析平台左侧栏的「界面与帮助」还提供语言、主题和帮助入口。可切换中文和 English，或选择经典绿（默认）、海洋蓝和深色主题。语言和主题选择保存在当前浏览器。</p>
         </section>
 
         <section id="calculation" aria-labelledby="calculation-title">
@@ -147,15 +148,16 @@
         <section id="en-start" aria-labelledby="en-start-title">
             <h2 id="en-start-title">Run an analysis</h2>
             <ol>
-                <li>Choose or drop an <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file. For Excel, the platform reads the first worksheet. CSV files can include the PCIbex export preamble. Supported delimiters include comma, semicolon, tab, pipe, and full-width comma. Common encodings include UTF-8, UTF-16, and GB18030, which includes GBK.</li>
+                <li>Choose an <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file from the sidebar or the empty preview. You can also drop it into the sidebar upload area. For Excel, the platform reads the first worksheet. CSV files can include the PCIbex export preamble. Supported delimiters include comma, semicolon, tab, pipe, and full-width comma. Common encodings include UTF-8, UTF-16, and GB18030, which includes GBK.</li>
                 <li>Open <strong>Data preview</strong> to see the bar chart, which shows each participant’s accuracy in both groups. Select <strong>Table</strong> to check the source rows and column positions.</li>
-                <li>To change the columns or threshold, open <strong>Settings</strong> via the gear and select <strong>Save settings</strong> after editing. The preview chart updates using the saved settings.</li>
+                <li>To change the columns or threshold, open <strong>Settings</strong> via the gear under <strong>Display and help</strong> in the sidebar. Select <strong>Save settings</strong> after editing to update the preview chart.</li>
                 <li>Select <strong>Start analysis</strong> to review participants, groups, and response details in <strong>Results</strong>.</li>
             </ol>
         </section>
 
         <section id="en-settings" aria-labelledby="en-settings-title">
             <h2 id="en-settings-title">Settings</h2>
+            <p><strong>Current settings</strong> in the sidebar lists the saved values used for preview and analysis. The heading and each of the six rows have a question-mark tip. Hover, focus, or click the icon to read the tip. Press <kbd>Esc</kbd> to close it.</p>
             <p>Enter an Excel column letter, a column header, or a zero-based index. For example, the eighth column is <code>H</code> or <code>7</code>. After selecting a data file, use <strong>Auto-detect</strong> to suggest mappings and check them against the preview table.</p>
             <div class="help-table-scroll" tabindex="0" aria-label="Column mappings">
                 <table>
@@ -170,7 +172,7 @@
                 </table>
             </div>
             <p>On first use, the platform starts with the desktop application’s mappings and threshold. <strong>Restore defaults</strong> fills the editor with H, C, G, I, J and 100. Select <strong>Save settings</strong> to apply changes. <strong>Download settings</strong> saves a local record of the most recently saved settings.</p>
-            <p>The platform offers Chinese and English and three appearance themes. Classic green is the default. Ocean blue and Dark are also available. The browser remembers these choices. Column mappings and the threshold determine the statistical results.</p>
+            <p><strong>Display and help</strong> in the sidebar also contains the language and theme controls and this guide. The browser remembers your choice of Chinese or English and Classic green (default), Ocean blue, or Dark.</p>
         </section>
 
         <section id="en-calculation" aria-labelledby="en-calculation-title">
