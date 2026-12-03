@@ -52,6 +52,24 @@
         }
     }
 
+    function followFocusOnScroll(event) {
+        if (!active) return;
+        if (active !== document.activeElement) {
+            hide();
+            return;
+        }
+
+        const { top, bottom, left, right } = active.getBoundingClientRect();
+        const scrollArea = event.target instanceof Element && event.target.contains(active)
+            ? event.target.getBoundingClientRect()
+            : { top: 0, left: 0, bottom: window.innerHeight, right: window.innerWidth };
+        if (bottom <= scrollArea.top || top >= scrollArea.bottom || right <= scrollArea.left || left >= scrollArea.right) {
+            hide();
+        } else {
+            position();
+        }
+    }
+
     for (const button of document.querySelectorAll('.tip-trigger')) {
         button.addEventListener('pointerenter', (event) => {
             if (event.pointerType === 'mouse') show(button);
@@ -83,7 +101,7 @@
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && active) hide();
     });
-    window.addEventListener('scroll', hide, true);
+    window.addEventListener('scroll', followFocusOnScroll, true);
     window.addEventListener('resize', position);
     settings?.addEventListener('close', hide);
     document.addEventListener('data-analyzer:localechange', hide);
