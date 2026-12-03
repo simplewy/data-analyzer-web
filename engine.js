@@ -302,9 +302,9 @@
     return String(value).trim();
   }
 
-  function analyze(dataset, config = DEFAULT_CONFIG) {
-    const { headers, rows } = dataset;
-    if (headers.length < 2) throw new Error('文件仅识别出一列，请检查表格或 CSV 分隔符。');
+  function validateConfig(config = DEFAULT_CONFIG, dataset) {
+    const headers = dataset?.headers;
+    if (headers && headers.length < 2) throw new Error('文件仅识别出一列，请检查表格或 CSV 分隔符。');
     const settings = normalizeConfig(config);
     const threshold = numericValue(asciiDigits(settings.threshold).replaceAll(/(?<=\d)_(?=\d)/g, ''));
     if (Number.isNaN(threshold)) throw new Error('请输入有效的分组阈值 Thr。');
@@ -312,11 +312,18 @@
     const columns = {};
     for (const field of COLUMN_FIELDS) {
       try {
-        columns[field] = resolveColumn(settings.columns[field], headers);
+        if (!settings.columns[field]) throw new Error('列标记不能为空。');
+        columns[field] = headers ? resolveColumn(settings.columns[field], headers) : settings.columns[field];
       } catch (error) {
         throw new Error(`${FIELD_LABELS[field]}列：${error.message}`);
       }
     }
+    return { columns, threshold };
+  }
+
+  function analyze(dataset, config = DEFAULT_CONFIG) {
+    const { headers, rows } = dataset;
+    const { columns, threshold } = validateConfig(config, dataset);
 
     const diagnostics = {
       questionRows: 0, practiceRows: 0, missingPracticeColumnRows: 0,
@@ -380,5 +387,5 @@
     return { results, participantCount, threshold, columns, diagnostics };
   }
 
-  return Object.freeze({ DEFAULT_CONFIG, columnLetter, resolveColumn, normalizeConfig, fromRows, parseCsv, detectColumns, analyze });
+  return Object.freeze({ DEFAULT_CONFIG, columnLetter, resolveColumn, normalizeConfig, validateConfig, fromRows, parseCsv, detectColumns, analyze });
 });

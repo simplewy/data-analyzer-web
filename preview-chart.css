@@ -6,7 +6,7 @@
     margin-bottom: 18px;
     border: 1px solid var(--line);
     border-radius: 9px;
-    background: #f3f8f6;
+    background: var(--chart-toggle-bg);
 }
 
 .preview-view-toggle .button {
@@ -23,17 +23,17 @@
 .preview-view-toggle .button:hover { color: var(--teal-dark); }
 .preview-view-toggle .button[aria-pressed="true"] {
     color: var(--teal-dark);
-    background: #fff;
-    border-color: #c6dcd5;
-    box-shadow: 0 1px 2px #153a3214;
+    background: var(--surface);
+    border-color: var(--chart-toggle-border);
+    box-shadow: 0 1px 2px var(--chart-toggle-shadow);
 }
 
 .preview-chart-figure {
     --plot-height: clamp(158px, 29vw, 265px);
     --plot-headroom: 2rem;
-    --series-first: #207c64;
-    --series-second: #4b6594;
-    --missing: #73858d;
+    --series-first: var(--chart-series-1);
+    --series-second: var(--chart-series-2);
+    --missing: var(--chart-series-missing);
     margin: 0;
 }
 
@@ -81,7 +81,7 @@
     grid-template-columns: 3.35rem minmax(0, 1fr);
     border: 1px solid var(--line);
     border-radius: 9px;
-    background: #f8fbfa;
+    background: var(--chart-bg);
 }
 
 .preview-chart-axis, .preview-chart-gridlines { position: relative; height: var(--plot-height); }
@@ -97,7 +97,7 @@
 .preview-chart-scroll {
     min-width: 0;
     overflow-x: auto;
-    scrollbar-color: #9ab4b0 transparent;
+    scrollbar-color: var(--scroll-thumb) transparent;
     overscroll-behavior-x: contain;
     border-radius: 0 9px 9px 0;
 }
@@ -116,8 +116,8 @@
     pointer-events: none;
 }
 
-.preview-chart-gridlines span { position: absolute; inset-inline: 0; border-top: 1px solid #dce8e4; }
-.preview-chart-gridlines span:last-child { border-color: #a8bdb7; }
+.preview-chart-gridlines span { position: absolute; inset-inline: 0; border-top: 1px solid var(--chart-grid); }
+.preview-chart-gridlines span:last-child { border-color: var(--chart-baseline); }
 .preview-chart-groups { display: grid; grid-template-columns: repeat(var(--participant-count), minmax(0, 1fr)); }
 .preview-chart-group { min-width: 0; padding-inline: 4px; }
 .preview-chart-bars { display: flex; height: var(--plot-height); justify-content: center; gap: 4px; }
@@ -134,7 +134,7 @@
 }
 
 .preview-chart-bar-target.series-2 { --series-color: var(--series-second); }
-.preview-chart-bar-target:hover { background: #132f380b; }
+.preview-chart-bar-target:hover { background: var(--chart-hover); }
 .preview-chart-bar-target:focus-visible { outline-offset: -2px; }
 .preview-chart-bar {
     position: absolute;
@@ -163,7 +163,7 @@
     height: 6px;
     border: 1px dashed var(--missing);
     border-radius: 2px;
-    background: #f8fbfa;
+    background: var(--chart-bg);
 }
 
 .preview-chart-bar-target[data-no-valid-responses] .preview-chart-bar-value {
@@ -190,7 +190,7 @@
     padding: 9px 11px;
     border-radius: 7px;
     color: var(--muted);
-    background: #edf6f3;
+    background: var(--chart-detail-bg);
     overflow-wrap: anywhere;
     font-size: .875rem;
     line-height: 1.5;
@@ -200,7 +200,7 @@
     padding: 22px 17px;
     border: 1px solid var(--line);
     border-radius: 9px;
-    background: #f8fbfa;
+    background: var(--chart-bg);
 }
 
 @media (min-width: 731px) {

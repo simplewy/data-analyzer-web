@@ -5,9 +5,12 @@
     const engine = window.DataAnalyzerEngine;
     const spreadsheet = window.DataAnalyzerSpreadsheet;
     const previewChart = window.DataAnalyzerPreviewChart;
+    const i18n = window.DataAnalyzerI18n;
+    const t = (key, params) => i18n?.t(key, params) ?? key;
+    const formatNumber = (value) => i18n.formatNumber(value);
     const resultHeaders = ['用户名', '答对数', '答错数', '总数', '准确率(%)', '详细记录'];
     const storageKey = 'data-analyzer-web.config.v1';
-    const numberFormat = new Intl.NumberFormat('zh-CN');
+    const themeStorageKey = 'data-analyzer-web.theme';
     const tabNames = ['preview', 'results'];
     const recentFiles = new Map();
     const controls = {
@@ -15,6 +18,9 @@
         answer: get('col-answer'), result: get('col-result'),
     };
     const form = get('config-form');
+    const settingsDialog = get('settings-dialog');
+    const settingsFeedback = get('settings-error');
+    const themeSelector = get('theme-select');
     const threshold = get('threshold');
     const previewTable = get('preview-table');
     const chartPreview = get('preview-chart');
@@ -24,7 +30,6 @@
     const dropZone = get('drop-zone');
     const feedback = get('feedback');
     const fileInput = get('file-input');
-    const configInput = get('config-input');
     const recentSelect = get('recent-files');
     const selection = new Set();
 
@@ -34,17 +39,31 @@
     let previewView = 'chart';
     let chartDataset = null;
     let chartConfig = '';
-    let previewRefreshTimer;
+    let activeConfig;
+    let lastAnalysis = null;
     let renderedRows = [];
     let resultCells = [];
     let analysisConfig = '';
     let anchor = null;
     let focusCell = null;
+    let feedbackState = { message: '', type: 'info' };
+    let settingsFeedbackState = { message: '', type: 'info' };
+
+    function paintFeedback(element, { message, type }) {
+        const text = typeof message === 'function' ? message() : message && t(message);
+        element.hidden = !text;
+        element.dataset.type = type;
+        element.textContent = text;
+    }
 
     function status(message, type = 'info') {
-        feedback.hidden = !message;
-        feedback.dataset.type = type;
-        feedback.textContent = message;
+        feedbackState = { message, type };
+        paintFeedback(feedback, feedbackState);
+    }
+
+    function settingsStatus(message, type = 'info') {
+        settingsFeedbackState = { message, type };
+        paintFeedback(settingsFeedback, settingsFeedbackState);
     }
 
     function scrollToOutput() {
@@ -53,7 +72,7 @@
         }
     }
 
-    if (!engine || !spreadsheet || !previewChart) {
+    if (!engine || !spreadsheet || !previewChart || !i18n) {
         status('网页组件加载失败。请刷新页面，或确认解压后的网页文件保持在同一个文件夹。', 'error');
         return;
     }
@@ -71,24 +90,31 @@
 
     function restoreConfig() {
         try {
-            setConfig(JSON.parse(localStorage.getItem(storageKey)) || engine.DEFAULT_CONFIG);
+            activeConfig = engine.normalizeConfig(JSON.parse(localStorage.getItem(storageKey)) || engine.DEFAULT_CONFIG);
+            engine.validateConfig(activeConfig);
         } catch {
-            setConfig(engine.DEFAULT_CONFIG);
+            activeConfig = engine.normalizeConfig(engine.DEFAULT_CONFIG);
         }
+        setConfig(activeConfig);
+        updateConfigSummary();
     }
 
-    function saveConfig() {
-        const config = configFromForm();
-        const serializedConfig = JSON.stringify(config);
+    function updateConfigSummary() {
+        for (const [field, value] of Object.entries(activeConfig.columns)) get(`active-col-${field}`).textContent = value;
+        get('active-threshold').textContent = activeConfig.threshold;
+    }
+
+    function saveConfig(config) {
+        activeConfig = config;
+        const serializedConfig = JSON.stringify(activeConfig);
         get('stale-result').hidden = !analysisConfig || analysisConfig === serializedConfig;
-        clearTimeout(previewRefreshTimer);
-        previewRefreshTimer = setTimeout(refreshPreviewChart, 120);
-        if (!config.threshold || Object.values(config.columns).some((value) => !value)) return;
         try {
             localStorage.setItem(storageKey, serializedConfig);
         } catch {
             // The form still works in browsers that block local storage.
         }
+        updateConfigSummary();
+        refreshPreviewChart();
     }
 
     function selectTab(name, shouldFocus = false) {
@@ -104,19 +130,18 @@
 
     function refreshPreviewChart() {
         if (!dataset || previewView !== 'chart') return;
-        const config = configFromForm();
-        const serialized = JSON.stringify(config);
+        const serialized = JSON.stringify([activeConfig, i18n.locale]);
         if (chartDataset === dataset && chartConfig === serialized) return;
         chartDataset = dataset;
         chartConfig = serialized;
         if (!dataset.rows.length) {
-            previewChart.notice(chartPreview, '没有用于绘图的记录', '请选择含有实验记录的文件。');
+            previewChart.notice(chartPreview, t('没有用于绘图的记录'), t('请选择含有实验记录的文件。'));
             return;
         }
         try {
-            previewChart.render(chartPreview, engine.analyze(dataset, config), percentLabel);
+            previewChart.render(chartPreview, engine.analyze(dataset, activeConfig), percentLabel);
         } catch (error) {
-            previewChart.notice(chartPreview, '请检查分析设置', error.message);
+            previewChart.notice(chartPreview, t('请检查分析设置'), i18n.translateError(error));
         }
     }
 
@@ -157,13 +182,23 @@
         }
         get('preview-empty').hidden = true;
         get('preview-content').hidden = false;
-        get('preview-count').textContent = `显示前 ${displayed} 行，共 ${numberFormat.format(dataset.rows.length)} 行 · ${dataset.headers.length} 列`;
+        updateDatasetLabels();
         get('column-options').replaceChildren(...dataset.headers.map((header, index) => {
             const option = document.createElement('option');
             option.value = engine.columnLetter(index);
             option.label = header;
             return option;
         }));
+    }
+
+    function updateDatasetLabels() {
+        if (!dataset) return;
+        const params = {
+            shown: formatNumber(Math.min(5, dataset.rows.length)),
+            rows: formatNumber(dataset.rows.length), columns: formatNumber(dataset.headers.length),
+        };
+        get('preview-count').textContent = t('显示前 {shown} 行，共 {rows} 行 · {columns} 列', params);
+        get('file-meta').textContent = t('{rows} 行数据 · {columns} 列', params);
     }
 
     function updateRecent(file) {
@@ -179,6 +214,7 @@
     }
 
     function clearResults() {
+        lastAnalysis = null;
         renderedRows = [];
         resultCells = [];
         selection.clear();
@@ -204,7 +240,7 @@
         const load = ++activeLoad;
         setLoading(true);
         selectTab('preview');
-        status(`正在读取 ${file.name}…`);
+        status(() => t('正在读取 {name}…', { name: file.name }));
         try {
             const parsed = await spreadsheet.read(file);
             if (load !== activeLoad) return;
@@ -217,7 +253,6 @@
             updateRecent(file);
             get('file-info').hidden = false;
             get('file-name').textContent = file.name;
-            get('file-meta').textContent = `${numberFormat.format(dataset.rows.length)} 行数据 · ${dataset.headers.length} 列`;
             if (dataset.headers.length < 2) {
                 status('只识别到一列。若使用 CSV，请检查分隔符和编码。', 'warning');
             } else if (!dataset.rows.length) {
@@ -227,7 +262,7 @@
             }
         } catch (error) {
             if (load !== activeLoad) return;
-            status(`无法读取 ${file.name}。${error.message}`, 'error');
+            status(() => t('无法读取 {name}。{error}', { name: file.name, error: i18n.translateError(error) }), 'error');
             scrollToOutput();
         } finally {
             if (load === activeLoad) setLoading(false);
@@ -244,7 +279,29 @@
 
     function resultValues(result) {
         return [result.user, result.count_1, result.count_0, result.total,
-            percentLabel(result.ratio_1), result.records.length ? result.records.join(', ') : '无'];
+            percentLabel(result.ratio_1), result.records.length ? result.records.join(', ') : t('无')];
+    }
+
+    function localizedHeaders() {
+        return resultHeaders.map((heading) => t(heading));
+    }
+
+    function updateResultLabels() {
+        if (!lastAnalysis) return;
+        const { results, participantCount, threshold: appliedThreshold } = lastAnalysis;
+        for (const [index, heading] of localizedHeaders().entries()) {
+            resultTable.tHead.rows[0].cells[index].textContent = heading;
+        }
+        results.forEach((result, index) => {
+            if (result.records.length) return;
+            const detailColumn = resultHeaders.length - 1;
+            renderedRows[index][detailColumn] = t('无');
+            resultCells[index][detailColumn].textContent = t('无');
+        });
+        get('stat-participants').textContent = formatNumber(participantCount);
+        get('stat-groups').textContent = formatNumber(results.length);
+        get('stat-responses').textContent = formatNumber(results.reduce((total, row) => total + row.total, 0));
+        get('result-threshold').textContent = t('组 1 > {threshold}，组 2 ≤ {threshold}', { threshold: appliedThreshold });
     }
 
     function createResultCells(body, results) {
@@ -275,14 +332,12 @@
 
     function renderResults(analysis, config) {
         clearResults();
+        lastAnalysis = analysis;
         const { results, participantCount, diagnostics } = analysis;
         analysisConfig = JSON.stringify(config);
         renderedRows = results.map(resultValues);
         resultCells = createResultCells(tableParts(resultTable, resultHeaders), results);
-        get('stat-participants').textContent = numberFormat.format(participantCount);
-        get('stat-groups').textContent = numberFormat.format(results.length);
-        get('stat-responses').textContent = numberFormat.format(results.reduce((total, row) => total + row.total, 0));
-        get('result-threshold').textContent = `组 1 > ${analysis.threshold}，组 2 ≤ ${analysis.threshold}`;
+        updateResultLabels();
         get('results-empty').hidden = true;
         get('results-content').hidden = false;
         get('result-scroll').hidden = !results.length;
@@ -293,13 +348,16 @@
         get('no-participants').hidden = participantCount !== 0;
         selectTab('results');
         const notices = [
-            [diagnostics.practiceRows, '条练习题已跳过'],
-            [diagnostics.missingPracticeColumnRows, '条记录缺少练习标记列（QUESTION 右移 3 列）'],
-            [diagnostics.invalidGroupRows, '条记录的分组值无法转为数字'],
-            [diagnostics.invalidResultRows, '条记录的正误值无法转为整数'],
-            [diagnostics.nonBinaryResultRows, '条记录的正误值超出 0 / 1，仅保留在详细记录中'],
-        ].filter(([count]) => count > 0).map(([count, message]) => `${numberFormat.format(count)} ${message}`);
-        status(notices.length ? `${notices.join('，')}。` : '');
+            [diagnostics.practiceRows, '{count}条练习题已跳过'],
+            [diagnostics.missingPracticeColumnRows, '{count}条记录缺少练习标记列（QUESTION 右移 3 列）'],
+            [diagnostics.invalidGroupRows, '{count}条记录的分组值无法转为数字'],
+            [diagnostics.invalidResultRows, '{count}条记录的正误值无法转为整数'],
+            [diagnostics.nonBinaryResultRows, '{count}条记录的正误值超出 0 / 1，仅保留在详细记录中'],
+        ].filter(([count]) => count > 0);
+        status(notices.length ? () => {
+            const messages = notices.map(([count, message]) => t(message, { count: formatNumber(count) }));
+            return `${i18n.list(messages)}${i18n.sentenceEnd}`;
+        } : '');
         scrollToOutput();
     }
 
@@ -461,53 +519,50 @@
         });
     }
 
-    form.addEventListener('input', saveConfig);
+    get('open-settings').addEventListener('click', () => {
+        setConfig(activeConfig);
+        settingsStatus('');
+        settingsDialog.showModal();
+    });
+    for (const id of ['settings-close', 'settings-cancel']) {
+        get(id).addEventListener('click', () => settingsDialog.close());
+    }
+    form.addEventListener('input', () => settingsStatus(''));
     get('reset-config').addEventListener('click', () => {
         setConfig(engine.DEFAULT_CONFIG);
-        saveConfig();
-        status('已恢复默认列配置和分组阈值。');
+        settingsStatus('已恢复默认列设置和分组阈值。保存后应用。');
     });
     get('detect-columns').addEventListener('click', () => {
         if (!dataset) return;
         const detected = engine.detectColumns(dataset);
         for (const [field, letter] of Object.entries(detected)) controls[field].value = letter;
-        saveConfig();
         const fields = Object.entries(detected).map(([field, letter]) => `${field.toUpperCase()} ${letter}`);
-        status(fields.length ? `已识别 ${fields.join('、')}。请根据预览确认列配置。` : '未找到可自动匹配的列，请根据预览填写列配置。', fields.length ? 'info' : 'warning');
-    });
-    get('import-config').addEventListener('click', () => configInput.click());
-    configInput.addEventListener('change', async () => {
-        const file = configInput.files[0];
-        configInput.value = '';
-        if (!file) return;
-        try {
-            const config = JSON.parse(await file.text());
-            if (!config || typeof config !== 'object' || Array.isArray(config)
-                || (!Object.hasOwn(config, 'columns') && !Object.hasOwn(config, 'threshold'))) {
-                throw new Error('配置需要包含 columns 或 threshold。');
-            }
-            if (Object.hasOwn(config, 'columns') && (!config.columns || typeof config.columns !== 'object' || Array.isArray(config.columns))) {
-                throw new Error('columns 必须是一个列配置对象。');
-            }
-            setConfig(config);
-            saveConfig();
-            status(`已导入 ${file.name} 中的列配置。`);
-        } catch (error) {
-            status(`无法导入配置。${error.message}`, 'error');
-            scrollToOutput();
-        }
+        settingsStatus(fields.length
+            ? () => t('已识别 {fields}。请根据预览确认列配置。', { fields: i18n.list(fields) })
+            : '未找到可自动匹配的列，请根据预览填写列配置。', fields.length ? 'info' : 'warning');
     });
     get('export-config').addEventListener('click', () => {
-        download(`${JSON.stringify(configFromForm(), null, 2)}\n`, 'analyzer_config.json', 'application/json');
+        download(`${JSON.stringify(activeConfig, null, 2)}\n`, 'analyzer_config.json', 'application/json');
     });
     form.addEventListener('submit', (event) => {
         event.preventDefault();
-        if (!dataset || get('analyze').disabled) return;
         const config = configFromForm();
         try {
-            renderResults(engine.analyze(dataset, config), config);
+            engine.validateConfig(config);
         } catch (error) {
-            status(error.message, 'error');
+            settingsStatus(() => i18n.translateError(error), 'error');
+            return;
+        }
+        saveConfig(config);
+        settingsDialog.close();
+        status('已保存分析设置。');
+    });
+    get('analyze').addEventListener('click', () => {
+        if (!dataset || get('analyze').disabled) return;
+        try {
+            renderResults(engine.analyze(dataset, activeConfig), activeConfig);
+        } catch (error) {
+            status(() => i18n.translateError(error), 'error');
             scrollToOutput();
         }
     });
@@ -536,11 +591,29 @@
         }
     });
     copySelectionButton.addEventListener('click', () => copyRows(selectedRows()));
-    get('copy-all').addEventListener('click', () => copyRows([resultHeaders, ...renderedRows]));
+    get('copy-all').addEventListener('click', () => copyRows([localizedHeaders(), ...renderedRows]));
     get('export-results').addEventListener('click', () => {
         const fileStem = currentFile.name.replace(/\.[^.]+$/, '');
-        const csv = delimitedRows([resultHeaders, ...renderedRows], ',', '\r\n');
+        const csv = delimitedRows([localizedHeaders(), ...renderedRows], ',', '\r\n');
         download(`\uFEFF${csv}\r\n`, `${fileStem}_analysis.csv`, 'text/csv;charset=utf-8');
+    });
+
+    document.addEventListener('data-analyzer:localechange', () => {
+        updateDatasetLabels();
+        updateResultLabels();
+        refreshPreviewChart();
+        paintFeedback(feedback, feedbackState);
+        paintFeedback(settingsFeedback, settingsFeedbackState);
+    });
+
+    themeSelector.value = document.documentElement.dataset.theme || 'classic';
+    themeSelector.addEventListener('change', () => {
+        document.documentElement.dataset.theme = themeSelector.value;
+        try {
+            localStorage.setItem(themeStorageKey, themeSelector.value);
+        } catch {
+            // Apply the theme for the current page if storage is blocked.
+        }
     });
 
     restoreConfig();

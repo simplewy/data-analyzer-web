@@ -1,7 +1,10 @@
 (function () {
     'use strict';
 
-    const tooltip = document.getElementById('context-tip');
+    const pageTooltip = document.getElementById('context-tip');
+    const settings = document.getElementById('settings-dialog');
+    const settingsTooltip = document.getElementById('settings-context-tip');
+    let tooltip = pageTooltip;
     let active = null;
     let pinned = false;
     let leaveTimer;
@@ -34,6 +37,7 @@
         if (active !== button) {
             hide();
             active = button;
+            tooltip = settings?.contains(button) ? settingsTooltip : pageTooltip;
             tooltip.textContent = button.dataset.tip;
             tooltip.hidden = false;
             button.setAttribute('aria-describedby', tooltip.id);
@@ -69,8 +73,10 @@
         });
     }
 
-    tooltip.addEventListener('pointerenter', () => clearTimeout(leaveTimer));
-    tooltip.addEventListener('pointerleave', leave);
+    for (const bubble of [pageTooltip, settingsTooltip].filter(Boolean)) {
+        bubble.addEventListener('pointerenter', () => clearTimeout(leaveTimer));
+        bubble.addEventListener('pointerleave', leave);
+    }
     document.addEventListener('pointerdown', (event) => {
         if (active && event.target !== active && !tooltip.contains(event.target)) hide();
     });
@@ -79,4 +85,6 @@
     });
     window.addEventListener('scroll', hide, true);
     window.addEventListener('resize', position);
+    settings?.addEventListener('close', hide);
+    document.addEventListener('data-analyzer:localechange', hide);
 })();

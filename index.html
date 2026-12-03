@@ -3,13 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="北京第二外国语学院语言学实验结果分析平台，按被试和组别查看理解题答对、答错与准确率。">
+    <meta name="description" content="北京第二外国语学院语言学实验结果分析平台，按被试和组别查看理解题答对、答错与准确率。" data-i18n-description="北京第二外国语学院语言学实验结果分析平台，按被试和组别查看理解题答对、答错与准确率。">
     <meta name="color-scheme" content="light">
     <meta name="referrer" content="no-referrer">
-    <title>北京第二外国语学院语言学实验结果分析平台</title>
+    <title data-i18n="北京第二外国语学院语言学实验结果分析平台">北京第二外国语学院语言学实验结果分析平台</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="preview-chart.css">
     <script defer src="vendor/xlsx.full.min.js"></script>
+    <script defer src="i18n.js"></script>
     <script defer src="engine.js"></script>
     <script defer src="spreadsheet.js"></script>
     <script defer src="preview-chart.js"></script>
@@ -21,34 +22,52 @@
         <div class="masthead-inner">
             <div class="identity">
                 <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-                <h1>北京第二外国语学院语言学实验结果分析平台</h1>
+                <h1 data-i18n="北京第二外国语学院语言学实验结果分析平台">北京第二外国语学院语言学实验结果分析平台</h1>
             </div>
             <div class="header-actions">
-                <p class="privacy"><span aria-hidden="true"></span>数据在当前浏览器处理</p>
-                <a class="help-link" href="help.html" target="_blank" rel="noopener" aria-label="使用帮助（在新标签页打开）">使用帮助</a>
+                <p class="privacy"><span class="privacy-dot" aria-hidden="true"></span><span data-i18n="数据在当前浏览器处理">数据在当前浏览器处理</span></p>
+                <label class="language-control">
+                    <span data-i18n="语言">语言</span>
+                    <select id="language-select" data-locale-select aria-label="选择语言" data-i18n-label="选择语言">
+                        <option value="zh-CN" lang="zh-CN">中文</option>
+                        <option value="en" lang="en">English</option>
+                    </select>
+                </label>
+                <label class="theme-control">
+                    <span data-i18n="界面主题">界面主题</span>
+                    <select id="theme-select" aria-label="选择主题" data-i18n-label="选择主题">
+                        <option value="classic" data-i18n="经典绿">经典绿</option>
+                        <option value="ocean" data-i18n="海洋蓝">海洋蓝</option>
+                        <option value="dark" data-i18n="深色">深色</option>
+                    </select>
+                </label>
+                <button id="open-settings" class="settings-trigger" type="button" aria-label="打开参数设置" data-i18n-label="打开参数设置" aria-haspopup="dialog" aria-controls="settings-dialog">
+                    <span class="gear-icon" aria-hidden="true">⚙</span><span data-i18n="参数设置">参数设置</span>
+                </button>
+                <a class="help-link" href="help.html" target="_blank" rel="noopener" aria-label="使用帮助（在新标签页打开）" data-i18n-label="使用帮助（在新标签页打开）" data-i18n="使用帮助">使用帮助</a>
             </div>
         </div>
     </header>
 
     <main class="workspace">
-        <aside class="sidebar" aria-label="分析设置">
+        <aside class="sidebar" aria-label="分析设置" data-i18n-label="分析设置">
             <div class="sidebar-scroll">
                 <section class="panel settings-panel" aria-labelledby="files-title">
                     <div class="section-heading">
                         <div class="field-label">
-                            <h2 id="files-title">数据文件</h2>
-                            <button class="tip-trigger" type="button" aria-label="数据文件提示" data-tip="导入实验平台导出的原始答题记录。Excel 读取第一张工作表，请把需分析的数据放在该表。">?</button>
+                            <h2 id="files-title" data-i18n="数据文件">数据文件</h2>
+                            <button class="tip-trigger" type="button" aria-label="数据文件提示" data-i18n-label="数据文件提示" data-tip="导入实验平台导出的原始答题记录。Excel 读取第一张工作表，请把需分析的数据放在该表。" data-i18n-tip="导入实验平台导出的原始答题记录。Excel 读取第一张工作表，请把需分析的数据放在该表。">?</button>
                         </div>
-                        <p>支持 .xlsx、.xls、.csv</p>
+                        <p data-i18n="支持 .xlsx、.xls、.csv">支持 .xlsx、.xls、.csv</p>
                     </div>
                     <div id="drop-zone" class="drop-zone">
                         <span class="upload-mark" aria-hidden="true"></span>
                         <div class="action-with-tip">
-                            <button class="button secondary" id="pick-file" type="button">选择文件</button>
-                            <button class="tip-trigger" type="button" aria-label="选择文件提示" data-tip="可以从电脑选取文件，也可以把文件拖入虚线框。文件只在当前浏览器处理。">?</button>
+                            <button class="button secondary" id="pick-file" type="button" data-i18n="选择文件">选择文件</button>
+                            <button class="tip-trigger" type="button" aria-label="选择文件提示" data-i18n-label="选择文件提示" data-tip="可以从电脑选取文件，也可以把文件拖入虚线框。文件只在当前浏览器处理。" data-i18n-tip="可以从电脑选取文件，也可以把文件拖入虚线框。文件只在当前浏览器处理。">?</button>
                         </div>
                         <input id="file-input" type="file" accept=".xlsx,.xls,.csv" hidden>
-                        <p class="drop-hint">也可拖放文件到此处</p>
+                        <p class="drop-hint" data-i18n="也可拖放文件到此处">也可拖放文件到此处</p>
                     </div>
                     <div id="file-info" class="file-info" hidden>
                         <strong id="file-name"></strong>
@@ -56,118 +75,70 @@
                     </div>
                     <div id="recent-field" class="recent-field" hidden>
                         <div class="field-label">
-                            <label for="recent-files">本次打开的文件</label>
-                            <button class="tip-trigger" type="button" aria-label="最近文件提示" data-tip="可切换到当前页面打开过的文件。页面刷新后需要重新选择。">?</button>
+                            <label for="recent-files" data-i18n="本次打开的文件">本次打开的文件</label>
+                            <button class="tip-trigger" type="button" aria-label="最近文件提示" data-i18n-label="最近文件提示" data-tip="可切换到当前页面打开过的文件。页面刷新后需要重新选择。" data-i18n-tip="可切换到当前页面打开过的文件。页面刷新后需要重新选择。">?</button>
                         </div>
                         <select id="recent-files">
-                            <option value="">选择最近文件</option>
+                            <option value="" data-i18n="选择最近文件">选择最近文件</option>
                         </select>
                     </div>
                 </section>
 
-                <section class="panel settings-panel" aria-labelledby="settings-title">
+                <section class="panel settings-panel settings-overview" aria-labelledby="settings-overview-title">
                     <div class="section-heading">
-                        <div class="field-label">
-                            <h2 id="settings-title">列配置</h2>
-                            <button class="tip-trigger" type="button" aria-label="列配置提示" data-tip="例如第三列可填 C、该列的完整表头名称或索引 2。可切换到表格预览核对字母和表头。">?</button>
-                        </div>
-                        <p id="column-help">输入 Excel 列字母、表头名称或从 0 开始的索引。</p>
+                        <h2 id="settings-overview-title" data-i18n="当前参数">当前参数</h2>
+                        <p data-i18n="在右上角「参数设置」调整列与阈值。">在右上角「参数设置」调整列与阈值。</p>
                     </div>
-                    <form id="config-form" novalidate>
-                        <div class="settings-actions">
-                            <div class="action-with-tip">
-                                <button class="button secondary" id="detect-columns" type="button" disabled>自动检测</button>
-                                <button class="tip-trigger" type="button" aria-label="自动检测提示" data-tip="导入数据后，按表头和单元格内容推断各列。请用原始记录核对，未识别的列可手动填写。">?</button>
-                            </div>
-                            <div class="action-with-tip">
-                                <button class="button quiet" id="reset-config" type="button">恢复默认</button>
-                                <button class="tip-trigger" type="button" aria-label="恢复默认提示" data-tip="将五个列配置恢复为 H、C、G、I、J，并将分组阈值恢复为 100。">?</button>
-                            </div>
-                        </div>
-                        <div class="column-fields" aria-describedby="column-help">
-                            <div class="field-label">
-                                <label for="col-name">被试标记 <span>NAME</span></label>
-                                <button class="tip-trigger" type="button" aria-label="被试标记列提示" data-tip="找到包含 name 的单元格时开启一位被试的记录。该单元格右侧相邻一列应为姓名或被试编号。">?</button>
-                            </div>
-                            <input id="col-name" name="name" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="H">
-                            <div class="field-label">
-                                <label for="col-question">理解题 <span>QUESTION</span></label>
-                                <button class="tip-trigger" type="button" aria-label="理解题列提示" data-tip="查找包含 question 的题目行。此列向右数第 3 列包含 practice 的题目作为练习题排除。">?</button>
-                            </div>
-                            <input id="col-question" name="question" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="C">
-                            <div class="field-label">
-                                <label for="col-group">分组值 <span>GROUP</span></label>
-                                <button class="tip-trigger" type="button" aria-label="分组值列提示" data-tip="填写存放数值分组依据的列，例如句子序号。每道题的数值会与分组阈值比较。">?</button>
-                            </div>
-                            <input id="col-group" name="group" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="G">
-                            <div class="field-label">
-                                <label for="col-answer">答案 <span>ANSWER</span></label>
-                                <button class="tip-trigger" type="button" aria-label="答案列提示" data-tip="原始作答列，例如 Yes 或 No。计算答对和答错时使用正误列的 1 或 0。">?</button>
-                            </div>
-                            <input id="col-answer" name="answer" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="I">
-                            <div class="field-label">
-                                <label for="col-result">正误 <span>RESULT</span></label>
-                                <button class="tip-trigger" type="button" aria-label="正误列提示" data-tip="1 表示答对，0 表示答错。准确率为答对数占有效答题数的百分比。">?</button>
-                            </div>
-                            <input id="col-result" name="result" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="J">
-                        </div>
-                        <datalist id="column-options"></datalist>
-                        <div class="threshold-field">
-                            <div class="field-label">
-                                <label for="threshold">分组阈值 <span>THR</span></label>
-                                <button class="tip-trigger" type="button" aria-label="分组阈值提示" data-tip="例如阈值是 100，101 归到组 1，100 和 99 归到组 2。">?</button>
-                            </div>
-                            <input id="threshold" name="threshold" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" placeholder="100" aria-describedby="threshold-help">
-                            <p id="threshold-help">大于阈值归为组 1，小于或等于阈值归为组 2。</p>
-                        </div>
-                        <div class="config-actions">
-                            <div class="action-with-tip">
-                                <button id="import-config" class="button text-button" type="button">导入配置</button>
-                                <button class="tip-trigger" type="button" aria-label="导入配置提示" data-tip="读取 .json 配置中的列设置和阈值，支持网页或桌面版的 analyzer_config.json。">?</button>
-                            </div>
-                            <div class="action-with-tip">
-                                <button id="export-config" class="button text-button" type="button">下载配置</button>
-                                <button class="tip-trigger" type="button" aria-label="下载配置提示" data-tip="将当前列设置和阈值保存为 JSON 文件，供下次导入或分享给同组研究者。">?</button>
-                            </div>
-                            <input id="config-input" type="file" accept=".json,application/json" hidden>
-                        </div>
-                    </form>
+                    <dl class="settings-summary">
+                        <dt data-i18n="被试标记">被试标记</dt>
+                        <dd id="active-col-name">H</dd>
+                        <dt data-i18n="理解题">理解题</dt>
+                        <dd id="active-col-question">C</dd>
+                        <dt data-i18n="分组值">分组值</dt>
+                        <dd id="active-col-group">G</dd>
+                        <dt data-i18n="答案">答案</dt>
+                        <dd id="active-col-answer">I</dd>
+                        <dt data-i18n="正误">正误</dt>
+                        <dd id="active-col-result">J</dd>
+                        <dt data-i18n="分组阈值">分组阈值</dt>
+                        <dd id="active-threshold">100</dd>
+                    </dl>
                 </section>
             </div>
             <div class="sidebar-footer panel">
                 <div class="action-with-tip analyze-action">
-                    <button id="analyze" form="config-form" type="submit" class="button primary" disabled>开始分析</button>
-                    <button class="tip-trigger" type="button" aria-label="开始分析提示" data-tip="确认列配置与阈值后生成分析结果。进入结果页后可以复制表格或下载 CSV。">?</button>
+                    <button id="analyze" type="button" class="button primary" disabled data-i18n="开始分析">开始分析</button>
+                    <button class="tip-trigger" type="button" aria-label="开始分析提示" data-i18n-label="开始分析提示" data-tip="确认列配置与阈值后生成分析结果。进入结果页后可以复制表格或下载 CSV。" data-i18n-tip="确认列配置与阈值后生成分析结果。进入结果页后可以复制表格或下载 CSV。">?</button>
                 </div>
             </div>
         </aside>
 
-        <section class="panel output-panel" aria-label="数据与分析结果">
-            <div class="tabs" role="tablist" aria-label="查看数据">
-                <button id="preview-tab" role="tab" type="button" aria-controls="preview-panel" aria-selected="true">数据预览</button>
-                <button id="results-tab" role="tab" type="button" aria-controls="results-panel" aria-selected="false" tabindex="-1">分析结果</button>
+        <section class="panel output-panel" aria-label="数据与分析结果" data-i18n-label="数据与分析结果">
+            <div class="tabs" role="tablist" aria-label="查看数据" data-i18n-label="查看数据">
+                <button id="preview-tab" role="tab" type="button" aria-controls="preview-panel" aria-selected="true" data-i18n="数据预览">数据预览</button>
+                <button id="results-tab" role="tab" type="button" aria-controls="results-panel" aria-selected="false" tabindex="-1" data-i18n="分析结果">分析结果</button>
             </div>
             <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
 
             <section id="preview-panel" class="tab-panel" role="tabpanel" aria-labelledby="preview-tab" tabindex="0">
                 <div id="preview-empty" class="empty-state">
                     <div class="sheet-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <h2>导入实验数据</h2>
-                    <p>选择数据文件后即可预览分组准确率，也可切换到原始记录表格。</p>
+                    <h2 data-i18n="导入实验数据">导入实验数据</h2>
+                    <p data-i18n="选择数据文件后即可预览分组准确率，也可切换到原始记录表格。">选择数据文件后即可预览分组准确率，也可切换到原始记录表格。</p>
                 </div>
                 <div id="preview-content" hidden>
-                    <div class="preview-view-toggle" role="group" aria-label="预览方式">
-                        <button id="preview-view-chart" class="button secondary" type="button" aria-pressed="true" aria-controls="preview-chart">柱状图</button>
-                        <button id="preview-view-table" class="button secondary" type="button" aria-pressed="false" aria-controls="preview-table-view">表格</button>
+                    <div class="preview-view-toggle" role="group" aria-label="预览方式" data-i18n-label="预览方式">
+                        <button id="preview-view-chart" class="button secondary" type="button" aria-pressed="true" aria-controls="preview-chart" data-i18n="柱状图">柱状图</button>
+                        <button id="preview-view-table" class="button secondary" type="button" aria-pressed="false" aria-controls="preview-table-view" data-i18n="表格">表格</button>
                     </div>
                     <div id="preview-chart"></div>
                     <div id="preview-table-view" hidden>
                         <div class="table-heading">
-                            <h2>原始记录</h2>
+                            <h2 data-i18n="原始记录">原始记录</h2>
                             <p id="preview-count"></p>
                         </div>
-                        <div class="table-scroll" tabindex="0" aria-label="原始记录表，可横向滚动">
-                            <table id="preview-table" aria-label="原始记录预览"></table>
+                        <div class="table-scroll" tabindex="0" aria-label="原始记录表，可横向滚动" data-i18n-label="原始记录表，可横向滚动">
+                            <table id="preview-table" aria-label="原始记录预览" data-i18n-label="原始记录预览"></table>
                         </div>
                     </div>
                 </div>
@@ -176,37 +147,115 @@
             <section id="results-panel" class="tab-panel" role="tabpanel" aria-labelledby="results-tab" tabindex="0" hidden>
                 <div id="results-empty" class="empty-state">
                     <div class="sheet-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <h2>等待分析</h2>
-                    <p>选择数据文件并确认列配置后，点击「开始分析」。</p>
+                    <h2 data-i18n="等待分析">等待分析</h2>
+                    <p data-i18n="选择数据文件并确认列配置后，点击「开始分析」。">选择数据文件并确认列配置后，点击「开始分析」。</p>
                 </div>
                 <div id="results-content" hidden>
-                    <div class="stats" aria-label="分析概况">
-                        <div><span>被试</span><strong id="stat-participants">0</strong></div>
-                        <div><span>分组结果</span><strong id="stat-groups">0</strong></div>
-                        <div><span>计入答题</span><strong id="stat-responses">0</strong></div>
+                    <div class="stats" aria-label="分析概况" data-i18n-label="分析概况">
+                        <div><span data-i18n="被试">被试</span><strong id="stat-participants">0</strong></div>
+                        <div><span data-i18n="分组结果">分组结果</span><strong id="stat-groups">0</strong></div>
+                        <div><span data-i18n="计入答题">计入答题</span><strong id="stat-responses">0</strong></div>
                     </div>
                     <div class="table-heading results-heading">
                         <div>
-                            <h2>分组准确率</h2>
+                            <h2 data-i18n="分组准确率">分组准确率</h2>
                             <p id="result-threshold"></p>
                         </div>
                         <div id="result-actions" class="result-actions">
-                            <button class="button secondary" id="copy-selection" type="button" disabled>复制选区</button>
-                            <button class="button secondary" id="copy-all" type="button" disabled>复制整表</button>
-                            <button class="button secondary" id="export-results" type="button" disabled>下载 CSV</button>
+                            <button class="button secondary" id="copy-selection" type="button" disabled data-i18n="复制选区">复制选区</button>
+                            <button class="button secondary" id="copy-all" type="button" disabled data-i18n="复制整表">复制整表</button>
+                            <button class="button secondary" id="export-results" type="button" disabled data-i18n="下载 CSV">下载 CSV</button>
                         </div>
                     </div>
-                    <p id="stale-result" class="inline-note" hidden>列配置已修改，点击「开始分析」即可更新下方结果。</p>
-                    <p id="no-participants" class="inline-note" hidden>未找到被试标记。请检查 NAME 列是否包含 name 标记，以及下一列是否为被试姓名。</p>
-                    <div id="result-scroll" class="table-scroll" tabindex="0" aria-label="分析结果表，可横向滚动">
-                        <table id="result-table" aria-label="按被试和组别统计的答题结果"></table>
+                    <p id="stale-result" class="inline-note" hidden data-i18n="列配置已修改，点击「开始分析」即可更新下方结果。">列配置已修改，点击「开始分析」即可更新下方结果。</p>
+                    <p id="no-participants" class="inline-note" hidden data-i18n="未找到被试标记。请检查 NAME 列是否包含 name 标记，以及下一列是否为被试姓名。">未找到被试标记。请检查 NAME 列是否包含 name 标记，以及下一列是否为被试姓名。</p>
+                    <div id="result-scroll" class="table-scroll" tabindex="0" aria-label="分析结果表，可横向滚动" data-i18n-label="分析结果表，可横向滚动">
+                        <table id="result-table" aria-label="按被试和组别统计的答题结果" data-i18n-label="按被试和组别统计的答题结果"></table>
                     </div>
-                    <p id="selection-help" class="table-note">点击单元格或按住 Shift 选择范围，使用 Ctrl+C 或 ⌘C 复制。</p>
+                    <p id="selection-help" class="table-note" data-i18n="点击单元格或按住 Shift 选择范围，使用 Ctrl+C 或 ⌘C 复制。">点击单元格或按住 Shift 选择范围，使用 Ctrl+C 或 ⌘C 复制。</p>
                 </div>
             </section>
         </section>
     </main>
+    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+        <div class="settings-header">
+            <div>
+                <h2 id="settings-title" data-i18n="参数设置">参数设置</h2>
+                <p data-i18n="已保存的列和阈值将用于预览与分析。">已保存的列和阈值将用于预览与分析。</p>
+            </div>
+            <button class="settings-close" id="settings-close" type="button" aria-label="关闭参数设置" data-i18n-label="关闭参数设置">×</button>
+        </div>
+        <form id="config-form" novalidate>
+            <div class="settings-body">
+                <div class="section-heading">
+                    <div class="field-label">
+                        <h2 data-i18n="列配置">列配置</h2>
+                        <button class="tip-trigger" type="button" aria-label="列配置提示" data-i18n-label="列配置提示" data-tip="例如第三列可填 C、该列的完整表头名称或索引 2。可切换到表格预览核对字母和表头。" data-i18n-tip="例如第三列可填 C、该列的完整表头名称或索引 2。可切换到表格预览核对字母和表头。">?</button>
+                    </div>
+                    <p id="column-help" data-i18n="输入 Excel 列字母、表头名称或从 0 开始的索引。">输入 Excel 列字母、表头名称或从 0 开始的索引。</p>
+                </div>
+                <div class="settings-actions">
+                    <div class="action-with-tip">
+                        <button class="button secondary" id="detect-columns" type="button" disabled data-i18n="自动检测">自动检测</button>
+                        <button class="tip-trigger" type="button" aria-label="自动检测提示" data-i18n-label="自动检测提示" data-tip="导入数据后，按表头和单元格内容推断各列。请用原始记录核对，未识别的列可手动填写。" data-i18n-tip="导入数据后，按表头和单元格内容推断各列。请用原始记录核对，未识别的列可手动填写。">?</button>
+                    </div>
+                    <div class="action-with-tip">
+                        <button class="button quiet" id="reset-config" type="button" data-i18n="恢复默认">恢复默认</button>
+                        <button class="tip-trigger" type="button" aria-label="恢复默认提示" data-i18n-label="恢复默认提示" data-tip="将五个列配置恢复为 H、C、G、I、J，并将分组阈值恢复为 100。" data-i18n-tip="将五个列配置恢复为 H、C、G、I、J，并将分组阈值恢复为 100。">?</button>
+                    </div>
+                </div>
+                <div class="column-fields" aria-describedby="column-help">
+                    <div class="field-label">
+                        <label for="col-name"><span data-i18n="被试标记">被试标记</span> <span class="column-key">NAME</span></label>
+                        <button class="tip-trigger" type="button" aria-label="被试标记列提示" data-i18n-label="被试标记列提示" data-tip="找到包含 name 的单元格时开启一位被试的记录。该单元格右侧相邻一列应为姓名或被试编号。" data-i18n-tip="找到包含 name 的单元格时开启一位被试的记录。该单元格右侧相邻一列应为姓名或被试编号。">?</button>
+                    </div>
+                    <input id="col-name" name="name" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="H">
+                    <div class="field-label">
+                        <label for="col-question"><span data-i18n="理解题">理解题</span> <span class="column-key">QUESTION</span></label>
+                        <button class="tip-trigger" type="button" aria-label="理解题列提示" data-i18n-label="理解题列提示" data-tip="查找包含 question 的题目行。此列向右数第 3 列包含 practice 的题目作为练习题排除。" data-i18n-tip="查找包含 question 的题目行。此列向右数第 3 列包含 practice 的题目作为练习题排除。">?</button>
+                    </div>
+                    <input id="col-question" name="question" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="C">
+                    <div class="field-label">
+                        <label for="col-group"><span data-i18n="分组值">分组值</span> <span class="column-key">GROUP</span></label>
+                        <button class="tip-trigger" type="button" aria-label="分组值列提示" data-i18n-label="分组值列提示" data-tip="填写存放数值分组依据的列，例如句子序号。每道题的数值会与分组阈值比较。" data-i18n-tip="填写存放数值分组依据的列，例如句子序号。每道题的数值会与分组阈值比较。">?</button>
+                    </div>
+                    <input id="col-group" name="group" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="G">
+                    <div class="field-label">
+                        <label for="col-answer"><span data-i18n="答案">答案</span> <span class="column-key">ANSWER</span></label>
+                        <button class="tip-trigger" type="button" aria-label="答案列提示" data-i18n-label="答案列提示" data-tip="原始作答列，例如 Yes 或 No。计算答对和答错时使用正误列的 1 或 0。" data-i18n-tip="原始作答列，例如 Yes 或 No。计算答对和答错时使用正误列的 1 或 0。">?</button>
+                    </div>
+                    <input id="col-answer" name="answer" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="I">
+                    <div class="field-label">
+                        <label for="col-result"><span data-i18n="正误">正误</span> <span class="column-key">RESULT</span></label>
+                        <button class="tip-trigger" type="button" aria-label="正误列提示" data-i18n-label="正误列提示" data-tip="1 表示答对，0 表示答错。准确率为答对数占有效答题数的百分比。" data-i18n-tip="1 表示答对，0 表示答错。准确率为答对数占有效答题数的百分比。">?</button>
+                    </div>
+                    <input id="col-result" name="result" list="column-options" type="text" spellcheck="false" autocomplete="off" placeholder="J">
+                </div>
+                <datalist id="column-options"></datalist>
+                <div class="threshold-field">
+                    <div class="field-label">
+                        <label for="threshold"><span data-i18n="分组阈值">分组阈值</span> <span class="column-key">THR</span></label>
+                        <button class="tip-trigger" type="button" aria-label="分组阈值提示" data-i18n-label="分组阈值提示" data-tip="例如阈值是 100，101 归到组 1，100 和 99 归到组 2。" data-i18n-tip="例如阈值是 100，101 归到组 1，100 和 99 归到组 2。">?</button>
+                    </div>
+                    <input id="threshold" name="threshold" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" placeholder="100" aria-describedby="threshold-help">
+                    <p id="threshold-help" data-i18n="大于阈值归为组 1，小于或等于阈值归为组 2。">大于阈值归为组 1，小于或等于阈值归为组 2。</p>
+                </div>
+                <p id="settings-error" class="settings-error" role="status" aria-live="polite" hidden></p>
+            </div>
+            <div class="settings-footer">
+                <div class="action-with-tip">
+                    <button id="export-config" class="button text-button" type="button" data-i18n="下载配置">下载配置</button>
+                    <button class="tip-trigger" type="button" aria-label="下载配置提示" data-i18n-label="下载配置提示" data-tip="下载当前已保存的列设置和阈值。" data-i18n-tip="下载当前已保存的列设置和阈值。">?</button>
+                </div>
+                <div class="settings-footer-actions">
+                    <button class="button secondary" id="settings-cancel" type="button" data-i18n="取消">取消</button>
+                    <button class="button primary" id="settings-save" type="submit" data-i18n="保存设置">保存设置</button>
+                </div>
+            </div>
+        </form>
+        <div id="settings-context-tip" class="context-tip" role="tooltip" hidden></div>
+    </dialog>
     <div id="context-tip" class="context-tip" role="tooltip" hidden></div>
-    <noscript><p class="noscript">请启用 JavaScript 后使用语言学实验结果分析平台。</p></noscript>
+    <noscript><p class="noscript" data-i18n="请启用 JavaScript 后使用语言学实验结果分析平台。">请启用 JavaScript 后使用语言学实验结果分析平台。</p></noscript>
 </body>
 </html>
